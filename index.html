@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retail Shop - Online Store</title>
+<style>
+body {font-family: Arial, sans-serif; margin:0; padding:0; background:#f5f5f5;}
+header {background:#1a1a1a; color:white; padding:15px; text-align:center;}
+nav {background:#333; padding:10px; text-align:center;}
+nav a {color:white; text-decoration:none; margin:0 15px; font-size:18px;}
+.container {padding:20px;}
+.products {display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:20px;}
+.product-card {background:white; padding:15px; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.1); text-align:center;}
+.product-card img {width:100%; height:150px; object-fit:cover; border-radius:8px;}
+.product-card h3 {margin:10px 0 5px;}
+.product-card p {color:#555; font-size:16px;}
+.product-card button {background:#ff6600; color:white; border:none; padding:10px 15px; border-radius:8px; cursor:pointer; font-size:16px;}
+
+.whatsapp-btn {
+  position:fixed;
+  bottom:70px;
+  right:20px;
+  background:#25D366;
+  color:white;
+  padding:12px 18px;
+  border-radius:50px;
+  font-size:16px;
+  text-decoration:none;
+  box-shadow:0 2px 10px rgba(0,0,0,0.2);
+}
+
+.payment-section {text-align:center; margin-top:30px;}
+.upi-btn {background:#0066ff; color:white; padding:12px 20px; border-radius:8px; font-size:16px; text-decoration:none;}
+footer {background:#1a1a1a; color:white; text-align:center; padding:10px; margin-top:20px;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>My Retail Shop</h1>
+  <p>Buy products directly from our online store</p>
+</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#products">Products</a>
+  <a href="#payment">Payment</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div class="container" id="products">
+  <h2 style="text-align:center;">Our Products</h2>
+
+  <div class="products">
+    
+    <div class="product-card">
+      <img src="https://via.placeholder.com/200">
+      <h3>gram suit</h3>
+      <p>₹499</p>
+      <button onclick="orderNow('gram suit', '499')">Order on WhatsApp</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://via.placeholder.com/200">
+      <h3>kurti sweater</h3>
+      <p>₹799</p>
+      <button onclick="orderNow('kurti sweater', '799')">Order on WhatsApp</button>
+    </div>
+
+  </div>
+</div>
+
+<div class="container payment-section" id="payment">
+  <h2>Make Payment</h2>
+  <p>Scan QR or Pay using UPI</p>
+
+  <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=9876543210@upi&pn=Akashpal%20Singh&cu=INR" alt="UPI QR Code">
+
+  <br><br>
+  <a class="upi-btn" href="upi://pay?pa=9876543210@upi&pn=Akashpal%20Singh&am=1&cu=INR">Pay via UPI Apps</a>
+</div>
+
+<div class="container" id="contact">
+  <h2>Contact Us</h2>
+  <p>Phone: +91 9259676268</p>
+  <p>Location: Retail Shop, India</p>
+</div>
+
+<a class="whatsapp-btn" id="whatsapp" href="https://wa.me/919876543210?text=Hello%20I%20want%20to%20order%20from%20your%20shop">
+  Order on WhatsApp
+</a>
+
+<script>
+function orderNow(product, price) {
+  let phone = "919259676268"; // change this to your number
+  let msg = `Hello, I want to order ${product} for ₹${price}. Please share payment details.`;
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+</script>
+
+<footer>
+  Website Owner: Akashpal Singh | All Rights Reserved © 2025
+</footer>
+
+</body>
+</html>
